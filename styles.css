@@ -1,0 +1,72 @@
+import React from 'react'
+import { topicMeta } from '../data/theory.js'
+import { practiceCounts } from '../data/questions.js'
+
+const TOTAL_PRACTICE = Object.values(practiceCounts).reduce((a, b) => a + b, 0)
+
+function IconLibrary() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+    </svg>
+  )
+}
+function IconPractice() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M9 11l3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+    </svg>
+  )
+}
+function IconExam() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
+    </svg>
+  )
+}
+
+export default function Home({ go }) {
+  return (
+    <div>
+      <section className="hero">
+        <svg className="curve" viewBox="0 0 180 90" fill="none" stroke="#7fd8d8" strokeWidth="3">
+          <path d="M4 84 C 60 84, 90 70, 120 40 S 160 6, 176 4" />
+          <circle cx="176" cy="4" r="4" fill="#e8833a" stroke="none" />
+        </svg>
+        <span className="course-tag">חדשנות טכנולוגית · פרופ׳ אדר קליר · המרכז האקדמי רופין</span>
+        <h1>מוכנים למבחן.</h1>
+        <p>ספריית תאוריה מסודרת לפי מצגות, תרגול ממוקד עם הסברים לכל שאלה, וסימולציית מבחן מלאה — הכול במקום אחד.</p>
+        <div className="exam-facts">
+          <div className="exam-fact"><b>20</b><span>שאלות במבחן</span></div>
+          <div className="exam-fact"><b>60</b><span>דקות</span></div>
+          <div className="exam-fact"><b>4</b><span>מסיחים לשאלה</span></div>
+          <div className="exam-fact"><b>{TOTAL_PRACTICE}+</b><span>שאלות תרגול</span></div>
+        </div>
+      </section>
+
+      <div className="tiles">
+        <button className="tile" onClick={() => go('theory')}>
+          <div className="tile-ic" style={{ background: 'var(--navy)' }}><IconLibrary /></div>
+          <h3>ספריית תאוריה</h3>
+          <p>כל החומר מרוכז ומחולק לפי מצגות ותתי-נושאים, עם טבלאות, נוסחאות והרחבות.</p>
+          <span className="tile-meta">4 נושאים · {topicMeta.reduce((a, t) => a + t.sectionCount, 0)} תתי-פרקים</span>
+        </button>
+
+        <button className="tile" onClick={() => go('practice')}>
+          <div className="tile-ic" style={{ background: 'var(--teal)' }}><IconPractice /></div>
+          <h3>תרגול לפי נושא</h3>
+          <p>שאלות בקושי עולה — מזיהוי מושגים ועד תרחישים ושאלות משולבות. הסבר נפתח אחרי כל תשובה.</p>
+          <span className="tile-meta">~30 שאלות לכל נושא</span>
+        </button>
+
+        <button className="tile" onClick={() => go('exam')}>
+          <div className="tile-ic" style={{ background: 'var(--amber)' }}><IconExam /></div>
+          <h3>סימולציית מבחן</h3>
+          <p>20 שאלות, שעון 60 דקות, בפורמט המבחן האמיתי. בסוף — ציון וסקירה מלאה של כל שאלה.</p>
+          <span className="tile-meta">מגריל שאלות מכל המצגות</span>
+        </button>
+      </div>
+    </div>
+  )
+}
